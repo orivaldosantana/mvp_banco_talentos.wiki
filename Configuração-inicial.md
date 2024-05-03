@@ -81,3 +81,4 @@ A configuração acima especifica que não deve haver vírgulas finais (`"traili
 - [NextJS Documentation](https://nextjs.org/docs)
 - [Biblioteca de icones](https://react-icons.github.io/react-icons/icons/ai/)
 - [NextJS Tutorial: Setting up your database ](https://nextjs.org/learn/dashboard-app/setting-up-your-database)
+- [Iniciando DO ZERO com NextJS 14](https://www.youtube.com/watch?v=btoUed8wg20)
