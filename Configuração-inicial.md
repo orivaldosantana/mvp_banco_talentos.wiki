@@ -34,17 +34,19 @@ import styles from './page.module.css'
 
 ### Instalação de _plugins_
 
-O ESLint ajuda a encontrar problemas no código e corrigi-los. 
+Comando para instalar `prettier` e `eslint-config-prettier` como dependências de desenvolvimento:
+```
+npm install prettier eslint-config-prettier -D
+```
+
+`prettier` é uma ferramenta de formatação de código que suporta várias linguagens e integra-se com a maioria dos editores de texto. O Prettier ajuda a manter seu código consistente em termos de estilo.
+
+`eslint-config-prettier` é uma configuração do ESLint que desativa todas as regras que são desnecessárias ou podem entrar em conflito com o Prettier. O ESLint é uma ferramenta de _linting_ que ajuda a encontrar e corrigir problemas no seu código JavaScript.
 
 Ajuda na sintaxe de _react hooks_:  
 ```
 npm install eslint-plugin-react-hooks --save-dev
 ``` 
-
-
-```
-npm install prettier eslint-config-prettier -D
-```
 
 ### Configuração 
 
@@ -55,10 +57,12 @@ No arquivo de configuração do Prettier (`.prettierrc`):
   "semi": false,
   "singleQuote": true
 }
-```
+``` 
+
+A configuração acima especifica que não deve haver vírgulas finais (`"trailingComma": "none"`), não deve haver ponto e vírgula no final das instruções (`"semi": false`) e as aspas simples devem ser usadas em vez de aspas duplas (`"singleQuote": true`).
 
 ## Referências
-
+- [Github Copilot](https://github.com/features/copilot) 
 - [NextJS Documentation](https://nextjs.org/docs)
 - [Biblioteca de icones](https://react-icons.github.io/react-icons/icons/ai/)
 - [NextJS Tutorial: Setting up your database ](https://nextjs.org/learn/dashboard-app/setting-up-your-database)
