@@ -34,6 +34,12 @@ import styles from './page.module.css'
 
 ### Instalação de _plugins_
 
+Na área de "Extensões" do _visual studio code_ instale os seguintes _plugins_: 
+* Prettier - Code formatter 
+* ESLint 
+
+### Instalação de pacotes
+
 Comando para instalar `prettier` e `eslint-config-prettier` como dependências de desenvolvimento:
 ```
 npm install prettier eslint-config-prettier -D
@@ -43,12 +49,21 @@ npm install prettier eslint-config-prettier -D
 
 `eslint-config-prettier` é uma configuração do ESLint que desativa todas as regras que são desnecessárias ou podem entrar em conflito com o Prettier. O ESLint é uma ferramenta de _linting_ que ajuda a encontrar e corrigir problemas no seu código JavaScript.
 
-Ajuda na sintaxe de _react hooks_:  
+
+Instala o pacote `eslint-plugin-react-hooks` como uma dependência de desenvolvimento:
 ```
 npm install eslint-plugin-react-hooks --save-dev
 ``` 
 
+`eslint-plugin-react-hooks` é um plugin para o ESLint que impõe as regras dos Hooks do React. Hooks são uma funcionalidade do React que permite que você use o estado e outros recursos do React sem escrever uma classe.
+
 ### Configuração 
+
+Comando para configurar o ESLint: 
+```
+npx eslint --init
+```
+
 
 No arquivo de configuração do Prettier (`.prettierrc`): 
 ```
