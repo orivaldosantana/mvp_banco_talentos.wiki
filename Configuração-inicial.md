@@ -8,14 +8,12 @@ Versões
 - Node 18.19.0
 - Npm 10.2.4
 
-### Instalação de pacotes 
-
-Básicos 
+Criado os arquivos básicos para a aplicação:  
 ```bash
 npx create-next-app .
+```
 
-npm install react-icons --save
-
+### Instalação de pacotes 
 
 Material UI: 
 ```bash
@@ -23,6 +21,12 @@ npm install @mui/material @emotion/react @emotion/styled
 
 npm install @mui/icons-material
 ```
+
+Outros: 
+```bash
+npm install react-icons --save
+```
+
 
 ## Execução
 
