@@ -18,7 +18,7 @@ Resumo do funcionamento de rotas:
 
 No Next.js, um layout de página é um componente que pode ser usado para envolver várias páginas e fornecer um layout comum a todas elas. Isso é útil para componentes que devem aparecer em todas as páginas, como cabeçalhos, rodapés, barras de navegação, etc.
 
-No arquivo `admin/layout.js`, `RootLayout` é um componente de layout. Ele recebe `children` como propriedade, que representa o conteúdo específico da página que está sendo renderizada.
+No arquivo `admin/layout.js`, `PagesLayout` é um componente de layout. Ele recebe `children` como propriedade, que representa o conteúdo específico da página que está sendo renderizada.
 
 O componente `PagesLayout` funciona da seguinte maneira:
 
