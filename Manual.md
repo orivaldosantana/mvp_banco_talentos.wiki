@@ -16,6 +16,6 @@ Resumo do funcionamento de rotas:
 
 
 # Referências 
-[Next.js App Route Explained (Next.js Routing) | Next.js 14 Full Stack App Tutorial for Beginners](https://www.youtube.com/watch?v=vCOSTG10Y4o&t=575s)
-[Github Copilot](https://github.com/features/copilot/getting-started)
+* [Next.js App Route Explained (Next.js Routing) | Next.js 14 Full Stack App Tutorial for Beginners](https://www.youtube.com/watch?v=vCOSTG10Y4o&t=575s)
+* [Github Copilot](https://github.com/features/copilot/getting-started)
 
