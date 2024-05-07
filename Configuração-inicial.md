@@ -44,6 +44,17 @@ import styles from './page.module.css'
 <div className={styles.description}>Estilizado</div>
 ```
 
+Uso de ícones do Material UI: 
+```javascript
+import { Dashboard } from '@mui/icons-material'
+
+<Dashboard /> 
+``` 
+Para mais informações visite: 
+* [Material Icons](https://fonts.google.com/icons?icon.set=Material+Icons)
+* [Docs - Material UI Icons](https://mui.com/material-ui/icons/)
+
+
 ## Configuração do ambiente 
 
 ### Instalação de _plugins_
