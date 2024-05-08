@@ -28,6 +28,14 @@ O componente `PagesLayout` funciona da seguinte maneira:
 
 Para aplicar um layout em páginas no Next.js 14, basta criar um arquivo `layout.js` na pasta da página desejada que os arquivos e subpastas, na mesma pasta do arquivo `layout.js`, serão afetados. Para mais informações [acesse aqui](https://nextjs.org/docs/app/building-your-application/routing/layouts-and-templates). 
 
+# Design 
+
+## Material UI 
+A biblioteca adota neste projeto para a construção de componentes do frontend é a [Material UI](https://mui.com/), uma biblioteca popular de componentes de interface do usuário para React. Ela implementa o design do Material Design do Google, fornecendo uma variedade de componentes pré-construídos que seguem essas diretrizes de design. Os componentes do Material-UI incluem botões, cartões, diálogos, formulários, ícones, menus, barras de navegação, e muito mais. Cada componente é altamente personalizável e pode ser estilizado para se adequar à aparência e ao comportamento desejados.
+
+Exemplo de uso de um componente para agrupar outros componentes e aplicar estilos a eles, `Box`. A propriedade `sx` é utilizada para aplicar estilos específicos diretamente ao componente.
+
+
 
 # Referências 
 * [Next.js App Route Explained (Next.js Routing) | Next.js 14 Full Stack App Tutorial for Beginners](https://www.youtube.com/watch?v=vCOSTG10Y4o&t=575s)
