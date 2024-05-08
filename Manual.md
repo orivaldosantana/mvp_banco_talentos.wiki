@@ -34,7 +34,11 @@ Para aplicar um layout em páginas no Next.js 14, basta criar um arquivo `layout
 A biblioteca adota neste projeto para a construção de componentes do frontend é a [Material UI](https://mui.com/), uma biblioteca popular de componentes de interface do usuário para React. Ela implementa o design do Material Design do Google, fornecendo uma variedade de componentes pré-construídos que seguem essas diretrizes de design. Os componentes do Material-UI incluem botões, cartões, diálogos, formulários, ícones, menus, barras de navegação, e muito mais. Cada componente é altamente personalizável e pode ser estilizado para se adequar à aparência e ao comportamento desejados.
 
 Exemplo de uso de um componente para agrupar outros componentes e aplicar estilos a eles, `Box`. A propriedade `sx` é utilizada para aplicar estilos específicos diretamente ao componente.
-
+```javascript
+ <Box sx={{ borderBottom: 2, borderBottomColor: '#bec9f2'}}> 
+    <h1>MVP Banco de Talentos</h1>
+ </Box>
+```
 
 
 # Referências 
