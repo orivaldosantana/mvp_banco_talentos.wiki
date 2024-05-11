@@ -35,9 +35,19 @@ A biblioteca adota neste projeto para a construção de componentes do frontend 
 
 Exemplo de uso de um componente para agrupar outros componentes e aplicar estilos a eles, `Box`:
 ```javascript
- <Box sx={{ borderBottom: 2, borderBottomColor: '#bec9f2'}}> 
-    <h1>MVP Banco de Talentos</h1>
- </Box>
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'center',
+          alignItems: 'center',
+          flexDirection: 'column'
+        }}
+      >
+        <Typography variant="h4" sx={{ color: '#3030a1', margin: 5 }}>
+          {title}
+        </Typography>
+        ...
+      </Box>
 ```
 A propriedade `sx` é utilizada para aplicar estilos específicos diretamente ao componente.
 
