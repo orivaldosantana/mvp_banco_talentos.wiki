@@ -22,10 +22,13 @@ npm install @mui/material @emotion/react @emotion/styled
 npm install @mui/icons-material
 ```
 
-Outros: 
+
+
+Para instalar o Prisma como uma dependência de desenvolvimento:
 ```bash
-npm install react-icons --save
+npm install --save-dev prisma
 ```
+A dependência de desenvolvimento não é instalada quando o projeto for implantado em um ambiente de produção.
 
 
 ## Execução
