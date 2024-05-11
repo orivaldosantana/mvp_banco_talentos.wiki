@@ -44,10 +44,21 @@ A propriedade `sx` é utilizada para aplicar estilos específicos diretamente ao
 # Banco de Dados 
 
 ## Prisma 
+Primsa é um ORM (Object-Relational Mapping) de código aberto (https://www.prisma.io/). ORM significa _Object-Relational Mapping_ (Mapeamento Objeto-Relacional), é uma técnica de programação que converte dados entre sistemas incompatíveis usando programação orientada a objetos. No contexto de bancos de dados, um ORM é uma camada de software que ajuda a converter dados entre o banco de dados (que geralmente é relacional) e o modelo de objeto da linguagem de programação.
 
+Um ORM permite que o programador interaja com banco de dados, como se estivesse trabalhando com objetos JavaScript. Ele abstrai e encapsula as complexidades de operações SQL, permitindo que os desenvolvedores manipulem os dados do banco de dados sem precisar escrever consultas SQL complexas. Além disso, os ORMs fornecem uma série de outros recursos úteis, como rastreamento de alterações, e gerenciamento de migrações de banco de dados.
+
+Para começar a usar o Prisma no projeto execute o seguinte comando: 
+```
+npx prisma init
+```
+Este comando inicializa um novo projeto Prisma no diretório atual (raiz do projeto). Ele cria um novo arquivo `prisma/.env` para as variáveis de ambiente e um arquivo `prisma/schema.prisma` que define o esquema do banco de dados.
+
+Note que `npx` é usado em vez de `npm` porque `npx` é uma ferramenta que vem com npm e permite executar pacotes npm que foram instalados globalmente. `prisma init` é um comando do CLI do Prisma, então ele precisa ser executado com `npx` se você estiver usando npm.
 
 
 # Referências 
 * [Next.js App Route Explained (Next.js Routing) | Next.js 14 Full Stack App Tutorial for Beginners](https://www.youtube.com/watch?v=vCOSTG10Y4o&t=575s)
+* [Prisma | A melhor stack para MVPs: React + Next + Prisma](https://www.youtube.com/watch?v=AuR2tHgy1Y4&t=2672s)
 * [Github Copilot](https://github.com/features/copilot/getting-started)
 * [Layouts and Templates | Next.js](https://nextjs.org/docs/app/building-your-application/routing/layouts-and-templates) 
