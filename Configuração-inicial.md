@@ -22,14 +22,17 @@ npm install @mui/material @emotion/react @emotion/styled
 npm install @mui/icons-material
 ```
 
-
-
 Para instalar o Prisma como uma dependência de desenvolvimento:
 ```bash
 npm install --save-dev prisma
 ```
 A dependência de desenvolvimento não é instalada quando o projeto for implantado em um ambiente de produção.
 
+Para instalar o `Prisma Client` como uma dependência de produção:
+```bash
+npm install @prisma/client
+```
+Esse comando instala o `Prisma Client` como uma dependência de produção, o que significa que ele será instalado quando o projeto for implantado em um ambiente de produção.
 
 ## Execução
 
