@@ -56,6 +56,44 @@ Este comando inicializa um novo projeto Prisma no diretório atual (raiz do proj
 
 Note que `npx` é usado em vez de `npm` porque `npx` é uma ferramenta que vem com npm e permite executar pacotes npm que foram instalados globalmente. `prisma init` é um comando do CLI do Prisma, então ele precisa ser executado com `npx` se você estiver usando npm.
 
+## Esquema 
+
+Um esquema de banco de dados é uma representação do seu layout e sua estrutura. Ele define as tabelas, campos, relações entre tabelas e outras propriedades do banco de dados.
+
+No Prisma, o esquema do banco de dados é definido no arquivo `schema.prisma`. Este arquivo contém as seguintes partes principais:
+
+1. `generator client`: Esta seção define a configuração do cliente Prisma. O `provider` é definido como `prisma-client-js`, o que significa que o Prisma gerará um cliente em JavaScript para você.
+
+1. `datasource`: Esta seção define a configuração do banco de dados, incluindo o tipo de banco de dados (por exemplo, PostgreSQL, MySQL, SQLite) e a URL do banco de dados.
+
+1. `model`: Cada modelo representa uma tabela no banco de dados. Os campos do modelo representam colunas na tabela. Os decoradores (por exemplo, `@id`, `@default`, `@unique`) são usados para definir características adicionais para as colunas.
+
+Após a configuração do esquema, o comando `prisma generate` é executado para gerar o cliente Prisma para fornecer um meio de interação com o banco de dados.
+
+
+### Modelo de Dados para Usuários
+
+O um modelo `User` representa uma tabela `User` no banco de dados. Cada campo no modelo representa uma coluna na tabela. Os decoradores como `@id`, `@default`, `@unique` e `@updatedAt` são usados para definir características adicionais para as colunas.
+ 
+A linha `id String @id @default(cuid())` define uma coluna chamada `id` na tabela do banco de dados. Detalhadamente: 
+- `id`: Este é o nome da coluna.
+- `String`: Este é o tipo de dados da coluna. Neste caso, a coluna `id` armazenará strings.
+- `@id`: Este é um decorador Prisma que indica que a coluna `id` é a chave primária da tabela. Cada tabela deve ter exatamente uma coluna com o decorador `@id`.
+- `@default(cuid())`: Este é outro decorador Prisma que define um valor padrão para a coluna quando uma nova linha é criada. `cuid()` é uma função que gera uma string única, o que é útil para IDs. 
+
+A linha `name String?` define uma coluna chamada `name` do tipo `String` na tabela do banco de dados. O operador `?` é opcional. Isso significa que a coluna `name` pode conter um valor `null`.  
+
+
+ 
+ 
+ 
+
+
+
+
+
+
+
 
 # Referências 
 * [Next.js App Route Explained (Next.js Routing) | Next.js 14 Full Stack App Tutorial for Beginners](https://www.youtube.com/watch?v=vCOSTG10Y4o&t=575s)
