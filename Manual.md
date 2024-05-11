@@ -41,6 +41,12 @@ Exemplo de uso de um componente para agrupar outros componentes e aplicar estilo
 ```
 A propriedade `sx` é utilizada para aplicar estilos específicos diretamente ao componente.
 
+# Banco de Dados 
+
+## Prisma 
+
+
+
 # Referências 
 * [Next.js App Route Explained (Next.js Routing) | Next.js 14 Full Stack App Tutorial for Beginners](https://www.youtube.com/watch?v=vCOSTG10Y4o&t=575s)
 * [Github Copilot](https://github.com/features/copilot/getting-started)
