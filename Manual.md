@@ -93,10 +93,23 @@ A linha `id String @id @default(cuid())` define uma coluna chamada `id` na tabel
 
 A linha `name String?` define uma coluna chamada `name` do tipo `String` na tabela do banco de dados. O operador `?` é opcional. Isso significa que a coluna `name` pode conter um valor `null`.  
 
+## Migração 
 
- 
- 
- 
+Uma migração de banco de dados é uma alteração ou conjunto de alterações feitas na estrutura do banco de dados. As migrações são usadas para adicionar, alterar ou remover tabelas, colunas, índices e outros aspectos do esquema do banco de dados. As migrações são definidas em arquivos de migração, que são _scripts_ que descrevem as alterações a serem feitas no banco de dados. Cada arquivo de migração corresponde a uma versão específica do esquema do banco de dados.
+
+O _Prisma Migrate_ é a ferramenta de migração de banco de dados do Prisma. Ele permite que você defina migrações em seu arquivo `schema.prisma` e as aplique ao seu banco de dados usando comandos como `npx prisma migrate dev` (para ambiente de desenvolvimento) e `prisma migrate deploy` (para ambiente de produção).
+
+Explicação detalhada sobre o comando `npx prisma migrate dev`: 
+
+1. Ele verifica se há alguma mudança no arquivo `schema.prisma` que ainda não foi aplicada ao banco de dados.
+
+2. Se houver alguma mudança, ele cria uma nova migração para essas mudanças. 
+
+3. Ele aplica a nova migração ao banco de dados. Isso atualiza a estrutura do banco de dados para corresponder ao que está definido no arquivo `schema.prisma`.
+
+4. Ele gera o _Prisma Client_ com base no esquema atualizado. O _Prisma Client_ é uma biblioteca que permite que seu código interaja com o banco de dados.
+
+Portanto, `npx prisma migrate dev` é uma maneira conveniente de atualizar o banco de dados e o _Prisma Client_ sempre que você faz uma mudança no  esquema de banco de dados.
 
 
 
