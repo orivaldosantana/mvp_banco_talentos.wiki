@@ -34,12 +34,6 @@ npm install @prisma/client
 ```
 Esse comando instala o `Prisma Client` como uma dependência de produção, o que significa que ele será instalado quando o projeto for implantado em um ambiente de produção.
 
-## Execução
-
-```bash
-npm run dev
-```
-Observação: quando executar pela primeira vez, após baixar o projeto, use `npm install`
 
 ## CSS
 
