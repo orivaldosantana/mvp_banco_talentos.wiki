@@ -112,6 +112,47 @@ Explicação detalhada sobre o comando `npx prisma migrate dev`:
 Portanto, `npx prisma migrate dev` é uma maneira conveniente de atualizar o banco de dados e o _Prisma Client_ sempre que você faz uma mudança no  esquema de banco de dados.
 
 
+# Gravando Dados de Formulário
+Esta seção apresenta uma sugestão, _Server Actions_, para enviar os dados de formulário para o servidor para serem armazenados em um banco de dados. 
+
+## _Server Actions_ 
+
+O conceito de ações de servidor (_server actions_) foi implementado na versão 14 do Next.js e facilita muito o envio de dados para o _backend_.  _Server Actions_ são funções assíncronas executadas do lado servidor, para mais informações [clique aqui](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations). 
+
+Exemplo a seguir mostra um código de uma página muito simples, apenas com uma caixa de texto e um botão. O código ficou salvo no arquivo `app/server_action_test`:
+
+```javascript
+import {addTest} from "../lib/action"
+
+const ServerActionTestPage = () => {
+  return (
+    <div>
+      <form action={addTest}> 
+      <input type="text" name="name" placeholder="Your name" />
+      <button>Create</button>
+      </form>
+    </div>
+  )
+}
+
+export default ServerActionTestPage
+```
+
+No Next.js 14 o atríbuto `action` do formulário html tem um papel de permitir acesso aos dados do formulário e enviá-los para a função associada a este atributo. No exemplo acima é a função `addTest`. O código abaixo, do arquivo `app\lib\action.ts`, implementa a função `addTest`: 
+
+```javascript
+export const addTest = async (formData: FormData) => {
+  'use server'
+
+  let name = fromData.get('name')
+  console.log('addTest: ' + name)
+}
+```
+
+Os dados do formulário chegam através do parâmetro `formData`. A função `addTest` apenas mostra o conteúdo que veio do formulário. 
+
+
+
 
 
 
@@ -123,3 +164,6 @@ Portanto, `npx prisma migrate dev` é uma maneira conveniente de atualizar o ban
 * [Prisma | A melhor stack para MVPs: React + Next + Prisma](https://www.youtube.com/watch?v=AuR2tHgy1Y4&t=2672s)
 * [Github Copilot](https://github.com/features/copilot/getting-started)
 * [Layouts and Templates | Next.js](https://nextjs.org/docs/app/building-your-application/routing/layouts-and-templates) 
+* [Mastering Next.js 14: A Comprehensive Tutorial for Web Developers](https://medium.com/@azizbergach/mastering-next-js-14-a-comprehensive-tutorial-for-web-developers-507ff2e86c8b)
+* [Server Actions and Mutations](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations) 
+
