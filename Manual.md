@@ -167,4 +167,5 @@ Os dados do formulário chegam através do parâmetro `formData`. A função `ad
 * [Mastering Next.js 14: A Comprehensive Tutorial for Web Developers](https://medium.com/@azizbergach/mastering-next-js-14-a-comprehensive-tutorial-for-web-developers-507ff2e86c8b)
 * [Server Actions and Mutations](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations) 
 * [Common mistakes with the Next.js App Router and how to fix them](https://vercel.com/blog/common-mistakes-with-the-next-js-app-router-and-how-to-fix-them)
+* [Vídeo: Server Actions](https://youtu.be/vCOSTG10Y4o?si=uiR2jOptHXE9ygx1&t=11158)
 
