@@ -62,8 +62,89 @@ Explicando cada parte:
 - `from`: Esta é outra palavra-chave que é usada para especificar de qual módulo estamos importando.
 - `'../../local/do/módulo'`: Este é o caminho para o módulo que estamos importando. O `..` no início do caminho significa que estamos subindo um níveis na estrutura de pastas do nosso projeto.
 
+# Operações assíncronas
 
+Operações assíncronas em JavaScript são aquelas que permitem que o código continue a ser executado enquanto espera que algo aconteça, sem bloquear o restante do programa. Isso é útil para operações que levam algum tempo, como solicitações de rede, leitura de arquivos ou consultas a um banco de dados.
 
+Por exemplo, se for realizada uma solicitação de rede para buscar dados de uma API, essa solicitação pode levar algum tempo para ser concluída. Em vez de bloquear todo o programa enquanto espera pela resposta, o JavaScript permite a execução de outro código. Quando a resposta da rede finalmente chega, o programa pode usar uma função de callback, uma Promise ou a sintaxe async/await para lidar com a resposta.
+
+Aqui está um exemplo de uma operação assíncrona usando fetch, que é uma função de rede assíncrona:
+
+```javascript
+fetch('https://api.example.com/data')
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error('Error:', error));
+```
+
+Neste exemplo, `fetch` retorna uma Promise que se resolve para a resposta da rede. A função `then` é usada para especificar o que deve acontecer quando a Promise é resolvida. O código dentro de `then` só é executado quando a resposta da rede é recebida, mas o restante do programa pode continuar a ser executado enquanto espera pela resposta. 
+
+## Promise 
+
+Uma Promise em JavaScript é um objeto que representa a eventual conclusão ou falha de uma operação assíncrona. Basicamente, é uma maneira de lidar com operações assíncronas sem bloquear a execução do restante do código.
+
+Uma Promise pode estar em um de três estados:
+
+- `pending`: O estado inicial, nem cumprido nem rejeitado.
+- `fulfilled`: Significa que a operação foi concluída com sucesso.
+- `rejected`: Significa que a operação falhou.
+
+Uma Promise é dita "settled" se estiver em qualquer estado, exceto `pending`.
+
+Aqui está um exemplo de como criar uma Promise:
+
+```javascript
+let promise = new Promise((resolve, reject) => {
+  // a função executor é chamada automaticamente
+
+  // após 1 segundo sinalizar que a tarefa está concluída com o resultado "done"
+  setTimeout(() => resolve("done"), 1000);
+});
+```
+
+Você pode usar o método `.then` para especificar o que deve acontecer quando a Promise é resolvida ou o método `.catch` para lidar com qualquer erro. Ambos retornam uma nova Promise, permitindo que você encadeie Promises para operações assíncronas complexas.
+
+```javascript
+promise
+  .then(result => console.log(result))  // "done"
+  .catch(error => console.log(error));
+```
+
+A sintaxe `async/await` introduzida no ES2017 oferece uma maneira alternativa de trabalhar com Promises que pode ser mais fácil de ler e escrever.
+
+## Promises com _async/await_ 
+
+As palavras-chave `async` e `await` são usadas para trabalhar com Promises de uma maneira mais confortável e fácil de ler:
+
+- `async` é usada para declarar uma função como assíncrona. Uma função assíncrona é uma função que retorna uma Promise. Se uma função assíncrona retorna um valor que não é uma Promise, JavaScript automaticamente o envolve em uma Promise resolvida com esse valor.
+
+```javascript
+async function foo() {
+  return 1;
+}
+
+foo().then(console.log); // logs 1
+```
+
+- `await` só pode ser usada dentro de uma função assíncrona e é usada para pausar a execução da função até que a Promise seja resolvida ou rejeitada. O valor resultante pode então ser usado como um valor normal, não-Promise.
+
+```javascript
+async function foo() {
+  const promise = new Promise((resolve, reject) => {
+    setTimeout(() => resolve("done!"), 1000)
+  });
+
+  const result = await promise; // espera até a promise ser resolvida
+
+  console.log(result); // "done!"
+}
+
+foo();
+```
+
+Neste exemplo, `await` é usado para pausar a execução de `foo` até que a Promise seja resolvida, e então o valor resolvido é atribuído a `result`.
+
+Essas palavras-chave permitem a escrita de código assíncrono que se parece mais com código síncrono tradicional, o que pode torná-lo mais fácil de ler e entender.
 
 # Rotas no Next.js 
 
