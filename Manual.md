@@ -111,6 +111,14 @@ Explicação detalhada sobre o comando `npx prisma migrate dev`:
 
 Portanto, `npx prisma migrate dev` é uma maneira conveniente de atualizar o banco de dados e o _Prisma Client_ sempre que você faz uma mudança no  esquema de banco de dados.
 
+## Prisma _Studio_ 
+
+Prisma Studio é uma interface gráfica do usuário (GUI) auto-hospedada para visualizar e editar dados em seu banco de dados. É uma alternativa moderna para as tradicionais interfaces de administração de banco de dados. Prisma Studio fornece uma visão intuitiva dos dados e permite execução de operações CRUD (Create, Read, Update, Delete) diretamente na interface. Ele também fornece recursos para filtrar e ordenar dados, visualizar registros relacionados e muito mais.
+
+Para iniciar o Prisma _Studio_, use o comando: 
+```bash
+npx prisma studio` 
+Este comando abrirá o Prisma _Studio_ no navegador padrão.
 
 # Gravando Dados de Formulário
 Esta seção apresenta uma sugestão, _Server Actions_, para enviar os dados de formulário para o servidor para serem armazenados em um banco de dados. 
