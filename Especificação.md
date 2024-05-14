@@ -10,18 +10,28 @@ Rascunho feito a mão, de algumas telas, para um direcionamento inicial ao proje
 
 
 # Protótipo de alta fidelidade (Figma) 
+
+Link para o projeto, [clique aqui](https://www.figma.com/design/rwGOn479wJk5VMAqjhXwRg/Banco-de-talentos?node-id=12%3A15&t=IF9U0gxYaQoDTkmy-1).
+
+## Login
 ![Desktop - login](https://github.com/orivaldosantana/mvp_banco_talentos/assets/19957124/4c1ce5ac-bdc7-4102-b057-817e55e93541)
+
+## Colaboradores
 ![Colaboradores](https://github.com/orivaldosantana/mvp_banco_talentos/assets/19957124/af88d605-a6fb-406c-a2ca-f0c32b988c56)
-![Painel](https://github.com/orivaldosantana/mvp_banco_talentos/assets/19957124/c7de93d5-bd42-4f29-ae16-2471261d2492)
+
+## Projeto 
 ![Projetos](https://github.com/orivaldosantana/mvp_banco_talentos/assets/19957124/a77552b3-302f-4096-a0ff-dbd199995cce)
+
+## Relatórios 
 ![Relatórios](https://github.com/orivaldosantana/mvp_banco_talentos/assets/19957124/5db03c44-ff6f-4693-b537-fa44e2652c41)
 
+## Painel 
+![Painel](https://github.com/orivaldosantana/mvp_banco_talentos/assets/19957124/c7de93d5-bd42-4f29-ae16-2471261d2492)
 
-<img src="https://github.com/orivaldosantana/mvp_banco_talentos/assets/19957124/4c1ce5ac-bdc7-4102-b057-817e55e93541" width="400" alt="Desktop - login">
-<img src="https://github.com/orivaldosantana/mvp_banco_talentos/assets/19957124/af88d605-a6fb-406c-a2ca-f0c32b988c56" width="400" alt="Colaboradores">
-<img src="https://github.com/orivaldosantana/mvp_banco_talentos/assets/19957124/a77552b3-302f-4096-a0ff-dbd199995cce" width="400" alt="Projetos">
-<img src="https://github.com/orivaldosantana/mvp_banco_talentos/assets/19957124/5db03c44-ff6f-4693-b537-fa44e2652c41" width="400" alt="Relatórios">
-<img src="https://github.com/orivaldosantana/mvp_banco_talentos/assets/19957124/c7de93d5-bd42-4f29-ae16-2471261d2492" width="400" alt="Painel">
+
+
+
+ 
 
 
 
