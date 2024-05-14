@@ -1,3 +1,70 @@
+# JavaScript 
+
+## Implementação de funções 
+
+### Implementação padrão 
+```javascript 
+export default function NomeDaFuncao() {
+   ...
+}
+````
+Essa linha de código define e exporta uma função chamada `NomeDaFuncao`. Esta função é um componente funcional do React. De maneira detalhada:
+- `export default`: Isso é uma instrução de exportação em JavaScript. `default` significa que esta é a exportação padrão deste módulo. Cada módulo pode ter apenas uma exportação padrão. Quando você importa este módulo em outro arquivo, você pode nomear a importação como quiser.
+- `function`: Isso define uma função JavaScript.
+- `ReportPage()`: Isso é o nome da função. Os parênteses após o nome indicam que esta é uma função. Eles também podem conter parâmetros, mas neste caso, a função não tem parâmetros.
+- `{}`: Estas são as chaves que contêm o corpo da função. Qualquer código que você colocar aqui será executado quando a função for chamada.
+
+No contexto do React, um componente funcional é uma função JavaScript que retorna JSX. O JSX que a função retorna é o que o React renderiza no DOM. Por exemplo, a função `ReportPage` pode retornar algum JSX que representa a página de relatório:
+
+```javascript
+export default function ReportPage() {
+  return (
+    <div>
+      <h1>Report Page</h1>
+      {/* mais JSX aqui */}
+    </div>
+  );
+}
+```
+
+Neste exemplo, sempre que o componente `ReportPage` é renderizado, ele renderiza um `div` contendo um `h1` com o texto "Report Page".
+
+### Funções de seta
+
+Uma função de seta é uma sintaxe mais curta para escrever funções em JavaScript e TypeScript. Ela foi introduzida no ES6 (ECMAScript 2015) e oferece algumas vantagens sobre as funções tradicionais.
+
+Aqui está a sintaxe básica de uma função de seta:
+
+```javascript
+const myFunction = () => {
+  // código da função aqui
+}
+```
+
+Algumas características das funções de seta incluem:
+
+- **Sintaxe concisa**: As funções de seta têm uma sintaxe mais curta em comparação com as funções tradicionais. Por exemplo, a função `function(a, b) { return a + b; }` pode ser escrita como `(a, b) => a + b` usando a sintaxe de função de seta.
+
+- **Não vinculam seu próprio `this`**: As funções de seta não criam seu próprio contexto para `this`. Em vez disso, `this` é herdado do escopo de fechamento. Isso pode ser útil ao lidar com callbacks e eventos.
+
+- **Sempre anônimas**: As funções de seta são sempre anônimas, o que significa que elas não têm seu próprio nome. No entanto, elas podem ser atribuídas a variáveis, como no exemplo acima.
+
+## Importando funções 
+
+Quando um arquivo contem várias funções disponíveis para serem exportadas (módulo) é possível importar uma função específica utilizando a sintaxe abaixo: 
+```javascript
+import { nomeDaFuncao } from '../../local/do/módulo'
+```
+
+Explicando cada parte:
+- `import`: Esta é a palavra-chave que inicia a instrução de importação.
+- `{ nomeDaFuncao }`: Isso é chamado de importação nomeada. Estamos importando especificamente a função `nomeDaFuncao` do módulo. 
+- `from`: Esta é outra palavra-chave que é usada para especificar de qual módulo estamos importando.
+- `'../../local/do/módulo'`: Este é o caminho para o módulo que estamos importando. O `..` no início do caminho significa que estamos subindo um níveis na estrutura de pastas do nosso projeto.
+
+
+
+
 # Rotas no Next.js 
 
 No Next.js, o roteamento é baseado no sistema de arquivos, o que significa que as rotas são definidas com base na estrutura de diretórios e arquivos em seu projeto.
