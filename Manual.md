@@ -373,4 +373,5 @@ Para mais informações sobre o Hook `useActionState`, acesse a página oficial 
 * [Vídeo: Server Actions](https://youtu.be/vCOSTG10Y4o?si=uiR2jOptHXE9ygx1&t=11158)
 * [React Hook - useActionState](https://react.dev/reference/react/useActionState)
 * [React from](https://react.dev/reference/react-dom/components/form#handle-form-submission-with-a-server-action) 
+* [Exemplo de código com useActionState](https://github.com/vercel/next.js/blob/canary/examples/next-forms/app/add-form.tsx) 
 
