@@ -308,7 +308,54 @@ export const addTest = async (formData: FormData) => {
 
 Os dados do formulário chegam através do parâmetro `formData`. A função `addTest` apenas mostra o conteúdo que veio do formulário. A string 'use server' no início da função `addTest` indica que a execução de `addTest` será do lado servidor. 
 
+### Retornando Mensagem 
 
+Quando a execução de uma função no estílo _Server Action_ termina, é necessário retornar uma mensagem avisando ao usuário se a ação enviada via formulário concluiu com sucesso ou se ocorreu alguma falha. No código a seguir é rotornado um objeto com o atributo `message` informando sobre o secesso ou falha na execução: 
+
+```javascript
+export async function createUser(formData: FormData) {
+
+  ...
+
+  try {
+   
+    ...
+
+    return { message: 'User created!' }
+  } catch (error) {
+    ...
+    return { message: 'Error creating user!' }
+  } 
+
+}
+``` 
+Considerando o código acima, como obter essa mensagem de erro no formulário? Uma alernativa é usar o _Hook_ [useActionState](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations#server-side-validation-and-error-handling) que permite atualizar estados com base no resultado de uma ação de formulário. Exemplo com base na página oficial do Next.js: 
+
+```javascript
+'use client'
+ 
+import { useActionState } from 'react'
+import { createUser } from '@/app/actions'
+ 
+const initialState = {
+  message: '',
+}
+ 
+export function Signup() {
+  const [state, formAction] = useActionState(createUser, initialState)
+ 
+  return (
+    <form action={formAction}>
+      <label htmlFor="email">Email</label>
+      <input type="text" id="email" name="email" required />      
+      <p>
+        {state?.message}
+      </p>
+      <button>Sign up</button>
+    </form>
+  )
+}
+```
 
 
 
@@ -325,4 +372,5 @@ Os dados do formulário chegam através do parâmetro `formData`. A função `ad
 * [Server Actions and Mutations](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations) 
 * [Common mistakes with the Next.js App Router and how to fix them](https://vercel.com/blog/common-mistakes-with-the-next-js-app-router-and-how-to-fix-them)
 * [Vídeo: Server Actions](https://youtu.be/vCOSTG10Y4o?si=uiR2jOptHXE9ygx1&t=11158)
+* [React Hook - useActionState](https://react.dev/reference/react/useActionState)
 
