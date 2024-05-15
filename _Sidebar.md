@@ -5,4 +5,4 @@
   * [Conceitos de JavaScript](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Conceitos-de-Javascript) 
   * [Conceitos de Next.js](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Conceitos-de-Next.js) 
   * [Banco de Dados](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Banco-de-Dados) 
-
+* [Execução](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Execu%C3%A7%C3%A3o) 
