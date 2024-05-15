@@ -272,7 +272,7 @@ Este comando abrirá o Prisma _Studio_ no navegador padrão.
 # Gravando Dados de Formulário
 Esta seção apresenta uma sugestão, _Server Actions_, para enviar os dados de formulário para o servidor para serem armazenados em um banco de dados. 
 
-## _Server Actions_ 
+# _Server Actions_ 
 
 O conceito de ações de servidor (_server actions_) foi implementado na versão 14 do Next.js e facilita muito o envio de dados para o _backend_.  _Server Actions_ são funções assíncronas executadas do lado servidor, para mais informações [clique aqui](https://nextjs.org/docs/app/building-your-application/data-fetching/server-actions-and-mutations). 
 
@@ -308,7 +308,7 @@ export const addTest = async (formData: FormData) => {
 
 Os dados do formulário chegam através do parâmetro `formData`. A função `addTest` apenas mostra o conteúdo que veio do formulário. A string 'use server' no início da função `addTest` indica que a execução de `addTest` será do lado servidor. 
 
-### Retornando Mensagem 
+## Retornando Mensagem 
 
 Quando a execução de uma função no estílo _Server Action_ termina, é necessário retornar uma mensagem avisando ao usuário se a ação enviada via formulário concluiu com sucesso ou se ocorreu alguma falha. No código a seguir é rotornado um objeto com o atributo `message` informando sobre o secesso ou falha na execução: 
 
@@ -359,7 +359,39 @@ export function Signup() {
 Para mais informações sobre o Hook `useActionState`, acesse a página oficial do React [clicando aqui](https://react.dev/reference/react/useActionState).
 
 
+# Interface Gráfica 
+## Alertas 
+As mensagens de sucesso ou de erro depois de uma ação no formulário devem ser exibidas para os usuários. Essa seção apresenta um exemplo de como usar o compoente `Alert` do _Material UI_. As mensagens obtidas do retorno de uma ação de formulário são detectadas com um _Hook_ que monitora as mudanças de uma varável estado atrelada ao formulário. Assim o `userEffect` _Hook_ muda o estado de uma variável associda ao componente `Alert` quando uma mensagem chega do formulário. O código será explicado em mais detalhes a seguir. 
 
+Exemplo de uso do hook `useState` do React:
+```javascript
+  const [openAlert, setOpenAlert] = React.useState(true)
+```
+
+O `useState` permite adicionar estado local a componentes funcionais do React. O estado é uma maneira de preservar alguns valores entre as renderizações do componente. Ele está sendo usado para criar uma variável de estado chamada `openAlert` e uma função para atualizar essa variável, chamada `setOpenAlert`.
+
+- `openAlert`: Esta é a variável de estado atual. Seu valor inicial será o valor do argumento para `useState` (neste caso, `true`). 
+
+- `setOpenAlert`: Esta é a função para atualizar `openAlert`. Quando a aplicação chama `setOpenAlert` com um novo valor, o React re-renderiza o componente com o novo valor de `openAlert`.
+
+Então, sempre que for necessário alterar o valor de `openAlert`, é preciso chamar `setOpenAlert` com o novo valor. 
+
+Exemplo de uso do hook `useEffect` do React: 
+```javascript
+  useEffect(() => {
+    if (state?.message) {
+      setOpenAlert(true)
+    }
+  }, [state])
+``` 
+
+O `useEffect` é um hook que permite executar efeitos colaterais em componentes funcionais. Efeitos colaterais são basicamente qualquer coisa que interage com o mundo fora da função do componente - como manipulação de dados, assinaturas, timers, manipulação manual do DOM, etc.
+
+Neste caso específico, o efeito está verificando se a propriedade `message` do objeto `state` existe e não é `null` ou `undefined`. Se `message` existir, ele chama a função `setOpenAlert`, com o argumento `true`, para abrir uma componente alerta na interface do usuário.
+
+O array `[state]` no final do `useEffect` é a lista de dependências do efeito. Isso significa que o efeito será executado sempre que o valor de `state` mudar. Se `state` for o mesmo entre renderizações, o `useEffect` não será executado.
+
+A sintaxe `state?.message` é chamada de encadeamento opcional. Se `state` for `null` ou `undefined`, `state?.message` será `undefined`, e a tentativa de acessar `message` não causará um erro.
 
 
 # Referências 
