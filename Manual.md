@@ -372,4 +372,5 @@ Para mais informações sobre o Hook `useActionState`, acesse a página oficial 
 * [Common mistakes with the Next.js App Router and how to fix them](https://vercel.com/blog/common-mistakes-with-the-next-js-app-router-and-how-to-fix-them)
 * [Vídeo: Server Actions](https://youtu.be/vCOSTG10Y4o?si=uiR2jOptHXE9ygx1&t=11158)
 * [React Hook - useActionState](https://react.dev/reference/react/useActionState)
+* [React from](https://react.dev/reference/react-dom/components/form#handle-form-submission-with-a-server-action) 
 
