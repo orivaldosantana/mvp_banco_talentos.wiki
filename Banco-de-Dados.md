@@ -38,6 +38,14 @@ A linha `id String @id @default(cuid())` define uma coluna chamada `id` na tabel
 
 A linha `name String?` define uma coluna chamada `name` do tipo `String` na tabela do banco de dados. O operador `?` é opcional. Isso significa que a coluna `name` pode conter um valor `null`.  
 
+## Relacionamento Muitos para Muitos 
+
+Um relacionamento muitos-para-muitos é um tipo de associação entre duas entidades que permite que ambas se relacionem em muitas instâncias. Em outras palavras, uma instância de uma entidade pode estar associada a muitas instâncias de outra entidade e vice-versa. Por exemplo, considere um sistema que gerencia livros e autores. Um livro pode ter vários autores e um autor pode escrever vários livros. Portanto, entre livros e autores, existe um relacionamento muitos-para-muitos.
+
+Exemplo com usuários e projetos, `User` e `Project`, existe um relacionamento muitos-para-muitos. Um usuário pode participar de vários projetos e um projeto pode ter várias pessoas.
+
+No Prisma, um relacionamento muitos-para-muitos é representado por um vetor no modelo. Por exemplo, `projects Project[]` no modelo `User` e `users User[]` no modelo `Project` representam um relacionamento muitos-para-muitos. Um relacionamento muitos-para-muitos é geralmente implementado com uma tabela de junção. No entanto, Prisma abstrai essa complexidade e permite trabalhar diretamente com os relacionamentos muitos-para-muitos.
+
 # Migração 
 
 Uma migração de banco de dados é uma alteração ou conjunto de alterações feitas na estrutura do banco de dados. As migrações são usadas para adicionar, alterar ou remover tabelas, colunas, índices e outros aspectos do esquema do banco de dados. As migrações são definidas em arquivos de migração, que são _scripts_ que descrevem as alterações a serem feitas no banco de dados. Cada arquivo de migração corresponde a uma versão específica do esquema do banco de dados.
@@ -65,3 +73,7 @@ Para iniciar o Prisma _Studio_, use o comando:
 npx prisma studio
 ```
 Este comando abrirá o Prisma _Studio_ no navegador padrão.
+
+# Referências 
+
+* [Many-to-many relations - Prisma](https://www.prisma.io/docs/orm/prisma-schema/data-model/relations/many-to-many-relations)
