@@ -1,0 +1,1 @@
+Conceitos importantes sobre JavaScript para a compreensão deste projeto. 
