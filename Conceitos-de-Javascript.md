@@ -145,3 +145,8 @@ foo();
 Neste exemplo, `await` é usado para pausar a execução de `foo` até que a Promise seja resolvida, e então o valor resolvido é atribuído a `result`.
 
 Essas palavras-chave permitem a escrita de código assíncrono que se parece mais com código síncrono tradicional, o que pode torná-lo mais fácil de ler e entender.
+
+# Referências 
+
+* [ChatGPT](https://chatgpt.com/) 
+* [Github Copilot](https://github.com/features/copilot/getting-started)
