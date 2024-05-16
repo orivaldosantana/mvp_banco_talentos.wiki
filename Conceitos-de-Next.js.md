@@ -27,3 +27,8 @@ O componente `PagesLayout` funciona da seguinte maneira:
 2. O componente `PagesLayout` retorna uma estrutura HTML que inclui o `Header` e o `NavBar`, bem como um espaço para o conteúdo da página (`children`).
 
 Para aplicar um layout em páginas no Next.js 14, basta criar um arquivo `layout.js` na pasta da página desejada que os arquivos e subpastas, na mesma pasta do arquivo `layout.js`, serão afetados. Para mais informações [acesse aqui](https://nextjs.org/docs/app/building-your-application/routing/layouts-and-templates). 
+
+# Referências 
+* [10 common mistakes with the Next.js App Router](https://www.youtube.com/watch?v=RBM03RihZVs)
+* [ChatGPT](https://chatgpt.com/) 
+* [Github Copilot](https://github.com/features/copilot/getting-started)
