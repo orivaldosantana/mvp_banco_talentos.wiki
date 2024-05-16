@@ -30,5 +30,6 @@ Para aplicar um layout em páginas no Next.js 14, basta criar um arquivo `layout
 
 # Referências 
 * [10 common mistakes with the Next.js App Router](https://www.youtube.com/watch?v=RBM03RihZVs)
+* [Using Forms in Next.js (Server Actions, Revalidating Data)](https://www.youtube.com/watch?v=dDpZfOQBMaU)
 * [ChatGPT](https://chatgpt.com/) 
 * [Github Copilot](https://github.com/features/copilot/getting-started)
