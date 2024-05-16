@@ -144,3 +144,7 @@ Neste caso específico, o efeito está verificando se a propriedade `message` do
 O vetor `[state]` no final do `useEffect` é a lista de dependências do efeito. Isso significa que o efeito será executado sempre que o valor de `state` mudar. Se `state` for o mesmo entre renderizações, o `useEffect` não será executado.
 
 A sintaxe `state?.message` é chamada de encadeamento opcional. Se `state` for `null` ou `undefined`, `state?.message` será `undefined`, e a tentativa de acessar `message` não causará um erro.
+
+# Referências 
+
+[Código de exemplo de _Server Actions_](https://github.com/vercel/next.js/blob/canary/examples/next-forms/app/add-form.tsx) 
