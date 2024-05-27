@@ -213,3 +213,5 @@ Mais informações acessar a [documentação do Next.js](https://nextjs.org/docs
 
 * [Código de exemplo de _Server Actions_](https://github.com/vercel/next.js/blob/canary/examples/next-forms/app/add-form.tsx) 
 * [Next.js docs fetch](https://nextjs.org/docs/app/api-reference/functions/fetch)
+* [ChatGPT](https://chatgpt.com/) 
+* [Github Copilot](https://github.com/features/copilot/getting-started)
