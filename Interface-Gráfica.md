@@ -145,6 +145,71 @@ O vetor `[state]` no final do `useEffect` é a lista de dependências do efeito.
 
 A sintaxe `state?.message` é chamada de encadeamento opcional. Se `state` for `null` ou `undefined`, `state?.message` será `undefined`, e a tentativa de acessar `message` não causará um erro.
 
+## Fetching 
+Apresentar os dados na interface gráfica é uma parte fundamental da aplicação, para tanto é recuperar dados em API ou até em banco de dados. 
+
+O exemplo a seguir mostra como recuperar dados de uma API em página web da aplicação: 
+
+```javascript
+...
+import { getAllUser } from '../../lib/user/data'
+import Page from '../../ui/page'
+import SimpleTable from '../../ui/user/simpletable'
+
+const ReportPage = async () => {
+  const users = await getAllUser()
+  ...
+
+  return (
+    <div>
+      <Page title={'Relatórios'}>
+        ...
+        <SimpleTable rows={users} />
+        ... 
+      </Page>
+    </div>
+  )
+}
+
+export default ReportPage
+```
+
+
+A recuperação dos dados em um banco de dados pode ser ilustrada a seguir: 
+```javascript
+export const getAllUser = async () => {
+  const prisma = new PrismaClient()
+
+  try {
+    const users = await prisma.user.findMany()
+    return users
+  } catch (error) {
+    console.error(error)
+  } finally {
+    await prisma.$disconnect()
+  }
+}
+```
+O código acima pode ser implementado em um arquivo `lib/user/data.js`
+
+Um exemplo de código recuperando dados de um API externa. 
+```javascript
+O exemplo a seguir é para quando os dados são obtidos de uma API: 
+export const getAllUser = async () => {
+  const response = await fetch(
+    `${process.env.REACT_APP_API_URL}/users`,
+     {  cache: 'no-store' } 
+  )
+  if (!response.ok) {
+    throw new Error("Something went wrong")
+  }
+  //console.log(response.json())
+  return response.json()
+}
+```
+Mais informações acessar a [documentação do Next.js](https://nextjs.org/docs/app/api-reference/functions/fetch).
+
 # Referências 
 
-[Código de exemplo de _Server Actions_](https://github.com/vercel/next.js/blob/canary/examples/next-forms/app/add-form.tsx) 
+* [Código de exemplo de _Server Actions_](https://github.com/vercel/next.js/blob/canary/examples/next-forms/app/add-form.tsx) 
+* [Next.js docs fetch](https://nextjs.org/docs/app/api-reference/functions/fetch)
