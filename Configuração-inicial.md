@@ -10,7 +10,7 @@ Versões
 
 Criado os arquivos básicos para a aplicação:  
 ```bash
-npx create-next-app .
+npx create-next-app@latest .
 ```
 
 ### Instalação de pacotes 
