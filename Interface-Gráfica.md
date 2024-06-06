@@ -1,6 +1,30 @@
 
 # Design 
 
+## JSX
+
+JSX (JavaScript XML) é uma extensão de sintaxe para JavaScript que é usada principalmente junto com React para descrever como a interface do usuário deve ser. É uma sintaxe semelhante ao HTML que permite escrever elementos HTML em JavaScript e inseri-los no DOM (Document Object Model) sem qualquer construção de `createElement()` ou `appendChild()`. DOM (Document Object Model) é uma interface de programação para documentos HTML e XML. Ele representa a estrutura do documento como uma árvore de objetos, onde cada objeto representa uma parte do documento (como um elemento HTML). Esses objetos podem ser manipulados e alterados, permitindo que os desenvolvedores alterem o conteúdo, a estrutura e o estilo dos documentos. JSX é usado para definir componentes. Cada componente React retorna um JSX que define como esse componente deve ser renderizado no DOM.
+
+No contexto do React e JSX, quando um componente retorna JSX, o React transforma esse JSX em uma representação do DOM (chamada Virtual DOM). Quando o estado de um componente muda, o React atualiza essa representação do DOM e, em seguida, faz uma comparação (diffing) entre o DOM virtual atualizado e o DOM virtual anterior. Ele então atualiza o DOM real no navegador apenas com as partes que mudaram. Isso é muito mais eficiente do que re-renderizar todo o componente ou toda a página.
+
+Exemplo de código:
+
+```tsx
+export default function CollaboratorPage() {
+  return (
+    <div>
+      <h1>Cadastro de Colaborador</h1>
+      <FormCollaborator />
+    </div>
+  )
+}
+```
+
+Aqui, `CollaboratorPage` é um componente React que retorna um JSX. O JSX é basicamente uma `div` que contém um `h1` e outro componente `FormCollaborator`.
+
+JSX é apenas uma representação visual do que o componente faz. Por trás dos panos, o React transforma esse JSX em chamadas `React.createElement()`. Portanto, o JSX é apenas uma maneira mais legível e conveniente de definir componentes React. Além disso, o JSX permite a inserção de expressões JavaScript dentro de chaves `{}`. Isso significa que você pode executar JavaScript dentro do JSX, permitindo uma renderização dinâmica de componentes.
+
+
 ## Material UI 
 A biblioteca adota neste projeto para a construção de componentes do frontend é a [Material UI](https://mui.com/), uma biblioteca popular de componentes de interface do usuário para React. Ela implementa o design do Material Design do Google, fornecendo uma variedade de componentes pré-construídos que seguem essas diretrizes de design. Os componentes do Material-UI incluem botões, cartões, diálogos, formulários, ícones, menus, barras de navegação, e muito mais. Cada componente é altamente personalizável e pode ser estilizado para se adequar à aparência e ao comportamento desejados.
 
