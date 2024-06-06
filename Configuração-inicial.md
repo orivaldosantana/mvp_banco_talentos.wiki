@@ -4,7 +4,7 @@
 
 Versões
 
-- Next.js 14.0.3
+- Next.js 14.2.3
 - Node 18.19.0
 - Npm 10.2.4
 
