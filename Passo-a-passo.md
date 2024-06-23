@@ -43,7 +43,59 @@ export default function Navbar() {
 
 # Criar um layout 
 
+O código a seguir está implementado em `app/admin/layout.tsx` e define layout com um menu lateral, um cabeçalho e uma página. Neste caso, as páginas que forem construídas no ramo da pasta `app/admin/` terão a estrutura deste layout. 
+
+```javascript
+import Header from "@/ui/header"
+import Navbar from "@/ui/navbar"
+import { Box } from "@mui/material"
+
+export default function PagesLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode
+}>) {
+  return (
+    <div>
+      <div>
+        <Header />
+      </div>
+      <Box sx={{ flexDirection: "row", display: "flex" }}>
+        <Navbar />
+        {children}
+      </Box>
+    </div>
+  )
+}
+```
+
+
 # Começar o uso do Prisma 
 
+Criar a estrutura inicial do Prisma:
+```
+npx prisma init
+```
 
+O comando acima cria o arquivo `schema.prisma` e outros. O código a seguir apresentar um exemplo de `schema.prisma` para configurar o banco de dados para `sqlite` e definir uma tabela no banco de dados (esquema) para usuários (`User`).
 
+```prisma
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db" 
+}
+
+model User { 
+  id Int @default(autoincrement()) @id 
+  name String 
+  email String
+}
+```
+
+Cria a estrutura de arquivo SQLs para a construção ou atualização do banco de dados. 
+```
+npx prisma migrate dev
+
+```
+
+Mais detalhes acessar o link [Manual Banco de Dados](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Banco-de-Dados). 
