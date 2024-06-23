@@ -102,3 +102,33 @@ npx prisma studio
 ```
 
 Mais detalhes acessar o link [Manual Banco de Dados](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Banco-de-Dados). 
+
+# Gravando no banco de dados 
+
+O código a seguir obtêm os dados de um formulário contendo os campos nome e e-mail para gravar no banco de dados:
+```javascript
+'use server'
+import { PrismaClient } from '@prisma/client'
+
+export const addUser = async (formData: FormData) => {
+  let name = formData.get('nome')
+  let email = formData.get('email')
+
+  const prisma = new PrismaClient()
+
+  try {
+    await prisma.user.create({
+      data: {
+        name: name.toString(),
+        email: email.toString(),
+
+      }
+    })
+   
+  } catch (error) {
+    console.error(error)
+  } finally {
+    await prisma.$disconnect()
+  }
+}
+```
