@@ -69,7 +69,6 @@ export default function PagesLayout({
 }
 ```
 
-
 # Começar o uso do Prisma 
 
 Criar a estrutura inicial do Prisma:
@@ -95,7 +94,11 @@ model User {
 Cria a estrutura de arquivo SQLs para a construção ou atualização do banco de dados. 
 ```
 npx prisma migrate dev
+```
 
+Para acessar os banco de dados usando o Prisma _Studio_: 
+```
+npx prisma studio
 ```
 
 Mais detalhes acessar o link [Manual Banco de Dados](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Banco-de-Dados). 
