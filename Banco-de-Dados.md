@@ -17,9 +17,9 @@ Um esquema de banco de dados é uma representação do seu layout e sua estrutur
 
 No Prisma, o esquema do banco de dados é definido no arquivo `schema.prisma`. Este arquivo contém as seguintes partes principais:
 
-1. `generator client`: Esta seção define a configuração do cliente Prisma. O `provider` é definido como `prisma-client-js`, o que significa que o Prisma gerará um cliente em JavaScript para você.
+1. `generator client`: Esta seção define a configuração do cliente Prisma. O campo `provider` é definido como `prisma-client-js`, o que significa que o Prisma gerará um cliente em JavaScript para projeto.
 
-1. `datasource`: Esta seção define a configuração do banco de dados, incluindo o tipo de banco de dados (por exemplo, PostgreSQL, MySQL, SQLite) e a URL do banco de dados. Uma opção de banco de dados `postgresql` em núvem e fácil utilização é o https://neon.tech/. A Neon fornece uma conta de banco de dados gratuitamente que é suficiente para uma implementação inicial. 
+1. `datasource`: Esta seção define a configuração do banco de dados, incluindo o tipo de banco de dados (por exemplo, PostgreSQL, MySQL, SQLite) e a URL do banco de dados. Uma opção de banco de dados `postgresql` em nuvem e fácil utilização é o https://neon.tech/. A Neon fornece uma conta de banco de dados gratuitamente que é suficiente para uma implementação inicial. 
 
 1. `model`: Cada modelo representa uma tabela no banco de dados. Os campos do modelo representam colunas na tabela. Os decoradores (por exemplo, `@id`, `@default`, `@unique`) são usados para definir características adicionais para as colunas.
 
