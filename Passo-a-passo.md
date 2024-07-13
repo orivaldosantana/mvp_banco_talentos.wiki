@@ -1,6 +1,5 @@
 Mostrando como programar cada parte do sistema. 
 
-
 # Criar um componente 
 
 Este componente recebe dois parâmetros, um título e um componente filho. 
@@ -124,7 +123,6 @@ export const addUser = async (formData: FormData) => {
 
       }
     })
-   
   } catch (error) {
     console.error(error)
   } finally {
@@ -132,3 +130,50 @@ export const addUser = async (formData: FormData) => {
   }
 }
 ```
+
+# Recuperando dados do banco de dados 
+
+Criar um arquivo separado para organizar as funções relativas à recuperação dos dados no banco de dados. Sugestão para o caminho e nome do arquivo, `src/app/lib/data.ts`: 
+```javascript
+"use server";
+import { PrismaClient } from "@prisma/client";
+
+export const getUserData = async () => {
+  const prisma = new PrismaClient();
+
+  try {
+    const users = await prisma.user.findMany();
+    console.log(users);
+    return users;
+  } catch (error) {
+    console.error(error);
+  } finally {
+    await prisma.$disconnect();
+  }
+};
+```
+
+Para mostrar os dados em uma página, podemos realizar uma chamada da função criada acima, `getUserData`, em uma página ou um componente do _frontend_, exemplo: 
+
+```javascript
+import { getUserData } from "@/app/lib/data";
+
+export default async function RelatorioPage() {
+  const users = await getUserData();
+
+  return (
+    <>
+      {users !== undefined && (
+        <div>
+          {users.map((user) => (
+            <div key={user.name}>{user.name}</div>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+```
+ 
+
+
