@@ -242,3 +242,6 @@ No código do formulário no atributo `action` usar o `formAddUserAction` defini
 
 Mostrar um exemplo do código completo para o componente relacionado com o cadastro: 
 
+# Referências 
+* [Documentação do React: useFormState](https://pl.react.dev/reference/react-dom/hooks/useFormState)
+
