@@ -68,7 +68,7 @@ export default function PagesLayout({
 }
 ```
 
-# Começar o uso do Prisma 
+# Primeiros passos no Prisma 
 
 Criar a estrutura inicial do Prisma:
 ```
@@ -174,6 +174,71 @@ export default async function RelatorioPage() {
   );
 }
 ```
- 
 
+# Mostrar uma mensagem de sucesso ou erro ao gravar um dado 
+
+Vamos ajustar o código inicial para ficar compatível com o _Hook_ `useFormState`. Na função de que realiza o cadastro vamos adicionar mais um parâmetro na definição da função, o `prevState` do tipo `{message: string}`: 
+
+```javascript
+'use server'
+import { PrismaClient } from '@prisma/client'
+
+export const addUser = async (
+  prevState: {
+    message: string
+  },
+  formData: FormData
+) => {
+  let name = formData.get('nome')
+  let email = formData.get('email')
+  let returnMessage 
+
+  const prisma = new PrismaClient()
+
+  try {
+    await prisma.user.create({
+      data: {
+        name: name.toString(),
+        email: email.toString(),
+
+      }
+    })
+    returnMessage = { message: 'Cadastro realizado com sucesso!', type: 'success' }
+  } catch (error) {
+    returnMessage = { message: 'Erro ao realizar o cadastro!', type: 'error' }
+    console.error(error)
+  } finally {
+    await prisma.$disconnect()
+    return returnMessage
+  }
+}
+```
+
+No componente que realiza a chamada para o cadastro, vamos adicionar a inicialização do _Hook_ `useFormState`: 
+```javascript
+  const [state, formAddUserAction] = useFormState(addUser, initialState)
+```
+
+A variável `initialState` deve ser definida no início do código do componente, logo depois das importações: 
+```javascript
+const initialState = {
+  message: '',
+  type: ''
+}
+```
+
+A função de cadastro no banco de dados, `addUser`, deve ser adicionada como parâmetro na inicialização do _Hook_ `useFormState`, assim como variável `initialState` que armazena uma mensagem inicial que pode ser enviada para `addUser`. O retorno do _Hook_ `useFormState` é um vetor com a variável, mensagem de retorno depois da execução de `addUser`, e uma função ,_action_, usada para chamar uma ação do servidor por meio da `formAddUserAction`. 
+   
+Para realizar o _Hook_ `useFormState` é necessário importar: 
+```javascript
+import { useFormState } from 'react-dom'
+```
+
+No código do formulário no atributo `action` usar o `formAddUserAction` definido na inicialização do `useFormState`: 
+```javascript
+        <form action={formAddUserAction}>
+```
+
+
+Mostrar um exemplo do código completo para o componente relacionado com o cadastro: 
 
