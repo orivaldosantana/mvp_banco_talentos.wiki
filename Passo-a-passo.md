@@ -141,7 +141,7 @@ A função `addUser` foi declarada no código acima.
 Exemplo do código completo do componente que utilizar o formulário: 
 
 ```javascript
-import { addTeste } from "@/app/lib/action"
+import { addUser } from "@/app/lib/action"
 import TextField from "@mui/material/TextField"
 import Box from "@mui/material/Box"
 import Button from "@mui/material/Button" // Add this line to import the Button component
