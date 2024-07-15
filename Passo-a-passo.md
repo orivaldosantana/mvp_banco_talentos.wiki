@@ -347,4 +347,7 @@ export default function FormColaborador({ title }) {
 # Referências 
 * [Documentação do React: useFormState](https://pl.react.dev/reference/react-dom/hooks/useFormState)
 * [Documentação do React: useActionState](https://react.dev/reference/react/useActionState)
+* [Material UI: Collapse](https://mui.com/material-ui/transitions/) 
+* [Material UI: Alert](https://mui.com/material-ui/react-alert/#basics) 
+* [Documentação do Prisma](https://www.prisma.io/docs/orm/prisma-schema/data-model) 
 
