@@ -3,7 +3,7 @@
 * [Conceitos de Next.js](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Conceitos-de-Next.js) 
 * [Interface Gráfica](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Interface-Gr%C3%A1fica) 
 * [Banco de Dados](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Banco-de-Dados) 
-* [Programação passo à passo](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Passo-a-passo) 
+* [Programação passo a passo](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Passo-a-passo) 
 
 
 # Referências 
