@@ -19,4 +19,5 @@
 * [React from](https://react.dev/reference/react-dom/components/form#handle-form-submission-with-a-server-action) 
 * [Exemplo de código com useActionState](https://github.com/vercel/next.js/blob/canary/examples/next-forms/app/add-form.tsx) 
 * [ChatGPT](https://chatgpt.com/) 
+* [Next.js 14 Auth Tutorial | Authentication with Next-Auth & Server Actions - from Lama Dev](https://www.youtube.com/watch?v=vCOSTG10Y4o&t=12500s)
 
