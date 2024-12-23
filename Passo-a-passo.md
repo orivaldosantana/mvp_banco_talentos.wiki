@@ -351,6 +351,28 @@ export default function FormColaborador({ title }) {
 }
 ```
 
+# Redirecionamento de página 
+
+Depois de executar alguma ação e desejar redirecionar a aplicação para outra página, podemos usar o _Next Router_: 
+
+Inicialização: 
+```javascript
+import { useRouter } from 'next/navigation'
+...
+function NomeDoComponente() {
+   ...
+   const router = useRouter()
+   ...
+
+```
+
+Utilização: 
+```javascript
+   ...
+   router.push('/') 
+```
+
+
 # Referências 
 * [Documentação do React: useFormState](https://pl.react.dev/reference/react-dom/hooks/useFormState)
 * [Documentação do React: useActionState](https://react.dev/reference/react/useActionState)
