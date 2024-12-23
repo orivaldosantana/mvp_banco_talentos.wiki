@@ -17,7 +17,7 @@ export default function ComponentX({ title, children }) {
 }
 ```
 # Criar uma nova página 
-Escolher o local na ramificação de pastas dentro da pasta `app`. As pastas neste diretório servem de rotas para o sistema. Por exemplo, a pasta `app/admin/relatorio` implementa a rota `admin/relatorio`. O nome do arquivo JavaScript deve ser `page.tsx. 
+Escolher o local na ramificação de pastas dentro da pasta `app`. As pastas neste diretório servem de rotas para o sistema. Por exemplo, a pasta `app/admin/relatorio` implementa a rota `admin/relatorio`. O nome do arquivo JavaScript deve ser `page.tsx`. 
 
 # Menu lateral 
 
