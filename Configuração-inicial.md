@@ -34,6 +34,10 @@ npm install @prisma/client
 ```
 Esse comando instala o `Prisma Client` como uma dependência de produção, o que significa que ele será instalado quando o projeto for implantado em um ambiente de produção.
 
+A biblioteca `bcryptjs` é usada para criptografar a senha do usuário, antes de cadastrar no banco de dados:
+```bash
+npm i bcryptjs 
+```
 
 ## CSS
 
