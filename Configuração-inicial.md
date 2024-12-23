@@ -57,6 +57,15 @@ Para mais informações visite:
 
 ## Configuração do ambiente 
 
+### Variáveis de ambiente 
+
+Arquivo `.local.env` e conexão com o banco de dados neon.tech:
+``` 
+DATABASE_URL=postgresql://user:xxxx@xx.xxx
+SHADOW_DATABASE_URL=postgresql://user:xxxx@xx.xxx
+```
+
+
 ### Instalação de _plugins_
 
 Na área de "Extensões" do _visual studio code_ instale os seguintes _plugins_: 
