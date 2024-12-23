@@ -146,8 +146,14 @@ import TextField from "@mui/material/TextField"
 import Box from "@mui/material/Box"
 import Button from "@mui/material/Button" // Add this line to import the Button component
 import { Typography } from "@mui/material"
+import { useFormState } from 'react-dom'
+
+const initialState = {
+  message: ''
+}
 
 export default function FormColaborador({ title }) {
+  const [state, formAddUserAction] = useFormState(addUser, initialState)
   return (
     <Box
       sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}
@@ -155,7 +161,7 @@ export default function FormColaborador({ title }) {
       <Typography variant="h4" sx={{ marginBottom: 2 }}>
         {title}
       </Typography>
-      <form action={addUser}>
+      <form action={formAddUserAction}>
         <TextField
           name="nome"
           label="Nome"
@@ -180,6 +186,19 @@ export default function FormColaborador({ title }) {
   )
 }
 ```
+
+A função de cadastro no banco de dados, `addUser`, deve ser adicionada como parâmetro na inicialização do _Hook_ `useFormState`, assim como variável `initialState` que armazena uma mensagem inicial que pode ser enviada para `addUser`. O retorno do _Hook_ `useFormState` é um vetor com a variável, mensagem de retorno depois da execução de `addUser`, e uma função ,_action_, usada para chamar uma ação do servidor por meio da `formAddUserAction`. 
+   
+Para realizar o _Hook_ `useFormState` é necessário importar: 
+```javascript
+import { useFormState } from 'react-dom'
+```
+
+No código do formulário no atributo `action` usar o `formAddUserAction` definido na inicialização do `useFormState`: 
+```javascript
+        <form action={formAddUserAction}>
+```
+
 
 # Recuperando dados do banco de dados 
 
@@ -276,18 +295,6 @@ const initialState = {
   message: '',
   type: ''
 }
-```
-
-A função de cadastro no banco de dados, `addUser`, deve ser adicionada como parâmetro na inicialização do _Hook_ `useFormState`, assim como variável `initialState` que armazena uma mensagem inicial que pode ser enviada para `addUser`. O retorno do _Hook_ `useFormState` é um vetor com a variável, mensagem de retorno depois da execução de `addUser`, e uma função ,_action_, usada para chamar uma ação do servidor por meio da `formAddUserAction`. 
-   
-Para realizar o _Hook_ `useFormState` é necessário importar: 
-```javascript
-import { useFormState } from 'react-dom'
-```
-
-No código do formulário no atributo `action` usar o `formAddUserAction` definido na inicialização do `useFormState`: 
-```javascript
-        <form action={formAddUserAction}>
 ```
 
 
