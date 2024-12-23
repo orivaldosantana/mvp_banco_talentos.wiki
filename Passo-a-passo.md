@@ -136,7 +136,7 @@ No formulário é necessário adicionar o atributo `action` na tag `form` como a
 ```javascript
       <form action={addUser}>
 ```
-A função `addUser` foi declarada no código acima. 
+A função `addUser` foi declarada no código acima. Porém, para recuperar alguma mensagem vinda do backend será necessário incrementar esse código com a utilização do _Hook_ `useFormState`. 
 
 Exemplo do código completo do componente que utilizar o formulário: 
 
@@ -148,12 +148,9 @@ import Button from "@mui/material/Button" // Add this line to import the Button 
 import { Typography } from "@mui/material"
 import { useFormState } from 'react-dom'
 
-const initialState = {
-  message: ''
-}
 
 export default function FormColaborador({ title }) {
-  const [state, formAddUserAction] = useFormState(addUser, initialState)
+  const [state, formAddUserAction] = useFormState(addUser, undefined)
   return (
     <Box
       sx={{ display: "flex", flexDirection: "column", alignItems: "center" }}
