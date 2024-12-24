@@ -369,6 +369,22 @@ Utilização:
    router.push('/') 
 ```
 
+# Criptografando a senha 
+
+Importando a biblioteca: 
+```javascript
+import bcrypt from 'bcryptjs'
+...
+```
+
+Utilização: 
+```javascript
+  ...
+  const salt = await bcrypt.genSalt(10)
+  const hashedPassword = await bcrypt.hash(password, salt)
+  ...
+```
+
 
 # Referências 
 * [Documentação do React: useFormState](https://pl.react.dev/reference/react-dom/hooks/useFormState)
