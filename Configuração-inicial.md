@@ -39,7 +39,7 @@ A biblioteca `bcryptjs` é usada para criptografar a senha do usuário, antes de
 npm i bcryptjs 
 ```
 
-Biblioteca para autenticação 
+Biblioteca para autenticação: 
 ```bash
 npm i next-auth@5.0.0-beta.3
 ``` 
