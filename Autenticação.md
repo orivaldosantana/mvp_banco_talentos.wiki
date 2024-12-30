@@ -72,6 +72,60 @@ O fluxo de autenticação com **login e senha** usando **NextAuth.js** é implem
 - Depende da API do Next.js, então não é ideal para aplicações fora desse ecossistema.
 - Pode ser excessivo para sistemas muito simples.
 
+## **OAuth**
+**OAuth** (abreviação de **Open Authorization**) é um **protocolo de autorização** amplamente usado para permitir que aplicativos acessem recursos em nome de um usuário, sem que o aplicativo precise conhecer ou armazenar diretamente as credenciais (como a senha) do usuário. Ele é utilizado para delegar permissões de acesso de forma segura, permitindo que usuários compartilhem seus dados com aplicativos de terceiros, mas mantendo o controle sobre quais informações podem ser acessadas.
+
+
+### **Como funciona o OAuth?**
+O OAuth funciona como uma "ponte" entre:
+1. O **usuário** que deseja conceder acesso.
+2. O **aplicativo cliente** que solicita acesso.
+3. O **provedor de identidade** (ou servidor OAuth) que controla o acesso aos dados.
+
+ 
+
+### **Fluxo Básico do OAuth**
+O fluxo mais comum do OAuth é chamado de **Authorization Code Flow**. Aqui está o passo a passo básico:
+
+1. **O aplicativo cliente solicita autorização**:
+   - O usuário é redirecionado para o servidor de autorização (ex.: Google, Facebook).
+   - O servidor solicita que o usuário faça login e aprove ou rejeite a solicitação.
+
+2. **O usuário concede ou nega permissão**:
+   - Se o usuário conceder permissão, o servidor OAuth redireciona o cliente de volta com um **código de autorização**.
+
+3. **Troca do código por um token**:
+   - O aplicativo cliente envia o código de autorização de volta ao servidor OAuth para trocar por um **token de acesso**.
+
+4. **Acesso aos recursos protegidos**:
+   - Com o token de acesso, o aplicativo cliente pode fazer solicitações autenticadas ao servidor de recursos para acessar dados do usuário (como e-mails, perfil, etc.).
+ 
+### **Principais componentes do OAuth**
+1. **Resource Owner (Proprietário do Recurso)**:
+   - O usuário final que controla o acesso aos seus dados.
+
+2. **Client (Cliente)**:
+   - O aplicativo que solicita acesso aos dados do usuário (ex.: um aplicativo que permite login com Google).
+
+3. **Authorization Server (Servidor de Autorização)**:
+   - O serviço que autentica o usuário e emite tokens de autorização (ex.: servidores do Google, Facebook, etc.).
+
+4. **Resource Server (Servidor de Recursos)**:
+   - O serviço onde os dados protegidos do usuário estão armazenados (ex.: API do Google Drive ou Facebook).
+
+5. **Access Token (Token de Acesso)**:
+   - Um token temporário que o cliente usa para acessar os dados do usuário.
+
+
+### **Exemplo Prático**
+Um exemplo comum de OAuth é o botão **"Login com Google"** em sites ou aplicativos.
+
+1. Você clica no botão **"Login com Google"**.
+2. O aplicativo redireciona você para o Google, onde você faz login e concede permissão para acessar seu nome, e-mail e foto de perfil.
+3. O Google emite um **token de acesso** para o aplicativo.
+4. O aplicativo usa esse token para obter suas informações (nome, e-mail, etc.) sem nunca ter acesso à sua senha do Google.
+
+ 
 
 # Referência 
 * [03:49:47](https://www.youtube.com/watch?v=vCOSTG10Y4o&t=13787s) [Next Auth with User Credentials Tutorial (Email & Password Login) - Next.js 14 Complete Course 2024 | Next.js 14 Full Stack App Tutorial for Beginners](https://youtu.be/vCOSTG10Y4o?si=GezWlcg6NtC-hJYZ&t=13788) 
