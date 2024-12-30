@@ -385,6 +385,56 @@ Utilização:
   ...
 ```
 
+# Login com credenciais e Auth.js 
+
+1. Usando o hook `useFormState` crie um componente para o formulário de login com os campos usuário e senha. 
+2. Adicione no arquivo `lib/action.ts` a função para tratar os dados de login. Use a função `signIn` com parâmetros `'credentials', { email, password }`, exemplo de código:  
+```javascript
+export async function handleCredentialLogin(
+  prevState: {
+    message: string
+  },
+  formData: FormData
+) {
+  let email = formData.get('email')
+  let password = formData.get('password')
+
+  try {
+    const user = await signIn('credentials', { email, password })
+    return { message: 'Login realizado com sucesso!', type: 'success' }
+  } catch (error) {
+    if (error.type?.includes('CredentialsSignin')) {
+      return { message: 'E-mail ou senha inválidos!', type: 'error' }
+    }
+    throw error
+  }
+}
+```
+3. Importar o `provider` para login com credenciais, `credentials`, e adicionar no vetor de configurações de `providers` do `NextAuth`: 
+```javascript
+import NextAuth from "next-auth"
+import Credentials from "next-auth/providers/credentials"
+...
+ 
+export const { handlers, signIn, signOut, auth } = NextAuth({
+  providers: [
+    Credentials({
+      credentials: {
+        email: {},
+        password: {},
+      },
+      authorize: async (credentials) => {
+        try {
+          const user = await loginCredential(credentials)
+          return user
+        } catch (error) {
+          return null
+        }
+      },
+    }),
+  ],
+})
+```
 
 # Referências 
 * [Documentação do React: useFormState](https://pl.react.dev/reference/react-dom/hooks/useFormState)
