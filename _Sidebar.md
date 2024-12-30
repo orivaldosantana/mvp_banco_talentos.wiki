@@ -7,4 +7,5 @@
   * [Interface Gráfica](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Interface-Gr%C3%A1fica) 
   * [Banco de Dados](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Banco-de-Dados) 
   * [Programação passo a passo](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Passo-a-passo) 
+  * [Autenticação](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Autentica%C3%A7%C3%A3o) 
 * [Execução](https://github.com/orivaldosantana/mvp_banco_talentos/wiki/Execu%C3%A7%C3%A3o) 
