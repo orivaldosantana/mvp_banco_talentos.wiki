@@ -387,7 +387,7 @@ Utilização:
 
 # Login com credenciais e Auth.js 
 
-1. Usando o hook `useFormState` crie um componente para o formulário de login com os campos usuário e senha. 
+1. Use o hook `useFormState` crie um componente para o formulário de login com os campos usuário e senha. 
 2. Adicione no arquivo `lib/action.ts` a função para tratar os dados de login. Use a função `signIn` com parâmetros `'credentials', { email, password }`, exemplo de código:  
 ```javascript
 export async function handleCredentialLogin(
@@ -410,7 +410,7 @@ export async function handleCredentialLogin(
   }
 }
 ```
-3. Importar o `provider` para login com credenciais, `credentials`, e adicionar no vetor de configurações de `providers` do `NextAuth`. A lógica aqui é simples, se encontrar o usuário do banco de dados e se a senha estiver correta, retorna este usuário, se ocorrer algum erro, retorna nulo: 
+3. No arquivo `lib/auth.ts`, importe o `provider` para login com credenciais, `credentials`, e adicionar no vetor de configurações de `providers` do `NextAuth`. A lógica aqui é simples, se encontrar o usuário do banco de dados e se a senha estiver correta, retorna este usuário, se ocorrer algum erro, retorna nulo: 
 ```javascript
 import NextAuth from "next-auth"
 import Credentials from "next-auth/providers/credentials"
@@ -465,6 +465,37 @@ const loginCredential = async (credentials) => {
 }
 ```
 Acesse a documentação oficial [aqui.](https://authjs.dev/getting-started/authentication/credentials) 
+
+# Login com GitHub e Auth.js
+1. Configure o Github para autorizar a autentição e obter `Client ID` e `Client Secret`.
+2. Guarde estes valores no arquivo de variáveis de ambiente, `.local.env`: 
+```.env
+AUTH_GITHUB_ID={CLIENT_ID}
+AUTH_GITHUB_SECRET={CLIENT_SECRET}
+```
+3. No arquivo `lib/auth.ts`, importe o `provider` para login com Github (_OAuth_), `GitHub`, e adicione no vetor de configurações de `providers` do `NextAuth`: 
+```javascript 
+import NextAuth from "next-auth"
+import GitHub from "next-auth/providers/github"
+ 
+export const { handlers, signIn, signOut, auth } = NextAuth({
+  providers: [GitHub],
+})
+``` 
+4. Adicione ao seu arquivo `api/auth/[...nextauth]/route.ts`, os _handlers_ que o NextAuth retorna, para que o _Auth.js_ possa ser executado em qualquer solicitação recebida.
+```javascript 
+import { handlers } from "@/auth"
+export const { GET, POST } = handlers
+``` 
+5. Use o hook `useFormState` e crie um componente para o formulário de login com os campos usuário e senha. 
+6. Adicione no arquivo `lib/action.ts` a função `handleGitHubLogin` para tratar os dados de login, exemplo de código: 
+```javascript 
+export const handleGitHubLogin = async () => {
+  'use server'
+  await signIn('github')
+}
+```
+7. No arquivo `lib/auth.ts` ... 
 
 # Referências 
 * [Documentação do React: useFormState](https://pl.react.dev/reference/react-dom/hooks/useFormState)
