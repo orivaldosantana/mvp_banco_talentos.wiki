@@ -495,7 +495,53 @@ export const handleGitHubLogin = async () => {
   await signIn('github')
 }
 ```
-7. No arquivo `lib/auth.ts` ... 
+7. No arquivo `lib/auth.ts` configurar o `ClientId`, `ClientSecret`, e `callback`:  
+```javascript 
+ callbacks: {
+    async signIn({ user, account, profile }) {
+      if (account.provider === 'github') {
+         // faz alguma coisa se for login via github 
+         ...
+      }
+      return true
+    }
+  }
+```
+8. Cadastrando o usuário quando realizar login via GitHub: 
+```javascript 
+ callbacks: {
+    async signIn({ user, account, profile }) {
+      if (account.provider === 'github') {
+        const prisma = new PrismaClient()
+        try {
+          let userBD = await prisma.user.findFirst({
+            where: {
+              email: user.email.toString()
+            }
+          })
+          if (userBD) {
+            console.log('E-mail já cadastrado!')
+          } else {
+            await prisma.user.create({
+              data: {
+                name: user.name.toString(),
+                email: user.email.toString(),
+              }
+            })
+          }
+        } catch (error) {
+          console.log('Erro ao realizar o cadastro!')
+        } finally {
+          await prisma.$disconnect()
+          return true
+        }
+      }
+      return true
+    }
+  }
+```
+
+Acesse a documentação oficial [aqui.](https://authjs.dev/getting-started/authentication/oauth) 
 
 # Referências 
 * [Documentação do React: useFormState](https://pl.react.dev/reference/react-dom/hooks/useFormState)
