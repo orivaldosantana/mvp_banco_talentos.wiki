@@ -410,7 +410,7 @@ export async function handleCredentialLogin(
   }
 }
 ```
-3. Importar o `provider` para login com credenciais, `credentials`, e adicionar no vetor de configurações de `providers` do `NextAuth`: 
+3. Importar o `provider` para login com credenciais, `credentials`, e adicionar no vetor de configurações de `providers` do `NextAuth`. A lógica aqui é simples, se encontrar o usuário do banco de dados e se a senha estiver correta, retorna este usuário, se ocorrer algum erro, retorna nulo: 
 ```javascript
 import NextAuth from "next-auth"
 import Credentials from "next-auth/providers/credentials"
@@ -435,6 +435,36 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   ],
 })
 ```
+4. Implemente a lógica de login na função `loginCredential`. Sugestão de lógica, buscar o usuário no banco de dados, se não encontrar, lançe um erro, compare a senha informada com a senha do banco criptografada, lançe um erro se forem diferentes, se ocorrer algum erro, lançe. Ao final, retorne o usuário: 
+```javascript
+
+const loginCredential = async (credentials) => {
+  const prisma = new PrismaClient()
+  let user = null
+  try {
+    user = await prisma.user.findFirst({
+      where: {
+        email: credentials.email
+      }
+    })
+    await prisma.$disconnect()
+    if (!user) {
+      throw new Error('Credenciais inválidas.')
+    }
+    const match = await bcrypt.compare(credentials.password, user.password)
+    if (!match) {
+      user = null
+      throw new Error('Credenciais inválidas..')
+    }
+  } catch (error) {
+    throw new Error('Falha ao realizar o login.')
+  } finally {
+    await prisma.$disconnect()
+    return user
+  }
+}
+```
+Acesse a documentação oficial [aqui.](https://authjs.dev/getting-started/authentication/credentials) 
 
 # Referências 
 * [Documentação do React: useFormState](https://pl.react.dev/reference/react-dom/hooks/useFormState)
@@ -442,4 +472,5 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 * [Material UI: Collapse](https://mui.com/material-ui/transitions/) 
 * [Material UI: Alert](https://mui.com/material-ui/react-alert/#basics) 
 * [Documentação do Prisma](https://www.prisma.io/docs/orm/prisma-schema/data-model) 
+* [Documentação oficial do Auth.js - Login com credenciais](https://authjs.dev/getting-started/authentication/credentials)
 
