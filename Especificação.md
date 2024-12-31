@@ -48,8 +48,11 @@ Link para o projeto, [clique aqui](https://www.figma.com/design/rwGOn479wJk5VMAq
 * **Como** um Administrador, **gostaria** de fazer login no sistema, **para** ter acesso às funcionalidades de gestão dos dados (H008). 
 
 ## Colaborador 
-* **Como** um Colaborador, **gostaria** de realizar o meu cadastro no sistema, **para** possuir um registro de vínculo a um ou mais projetos (H007). 
+* **Como** um Colaborador, **gostaria** de realizar o meu cadastro no sistema, **para** participar de projetos (H007). 
 * **Como** um Colaborador, **gostaria** de fazer login no sistema, **para** ter acesso às funcionalidades relativas ao papel de colaborador (H009). 
-* **Como** um Colaborador, **gostaria** de atualizar meus dados, **para** manter as minhas informações atualizadas (H010). 
+* **Como** um Colaborador, **gostaria** de atualizar meus dados, **para** manter as minhas informações atualizadas (H010).
+* **Como** um Colaborador, **gostaria** visualizar os projetos que participo, **para** acompanhar a minha participação em projetos (H011).
+* **Como** um Colaborador, **gostaria** demonstrar interesse em participar de projetos, **para** participar de projetos no futuro (H012).
+ 
 
 
